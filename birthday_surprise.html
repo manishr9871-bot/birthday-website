@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise 🎂</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow:hidden;
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  background:linear-gradient(135deg,#120b24,#26123f,#431b4f);
+  color:#fff; display:flex; align-items:center; justify-content:center;
+}
+.card{
+  width:min(92%,520px); padding:38px 28px; text-align:center;
+  border:1px solid rgba(255,255,255,.18); border-radius:28px;
+  background:rgba(255,255,255,.10); backdrop-filter:blur(15px);
+  box-shadow:0 25px 80px rgba(0,0,0,.35);
+  position:relative; z-index:2;
+}
+.emoji{font-size:64px; animation:bounce 1.8s infinite}
+h1{font-size:38px;margin:12px 0 8px}
+p{font-size:17px;line-height:1.6;color:#f0e8f7}
+button{
+  border:0;border-radius:999px;padding:14px 25px;margin:9px;
+  font-size:16px;font-weight:700;cursor:pointer;
+  background:#fff;color:#6b2878;transition:.2s;
+}
+button:hover{transform:translateY(-2px) scale(1.02)}
+#surprise{display:none;margin-top:20px}
+.message{
+  padding:20px;border-radius:20px;background:rgba(255,255,255,.10);
+  font-size:18px;line-height:1.7;
+}
+.small{font-size:13px!important;opacity:.7}
+.heart{position:absolute;font-size:24px;animation:float 7s linear infinite;opacity:.65}
+@keyframes bounce{50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes float{
+  from{transform:translateY(110vh) rotate(0deg);opacity:0}
+  15%{opacity:.7} to{transform:translateY(-15vh) rotate(360deg);opacity:0}
+}
+.confetti{position:fixed;width:8px;height:14px;top:-20px;z-index:5;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="heart" style="left:8%;animation-delay:0s">💗</div>
+<div class="heart" style="left:22%;animation-delay:2s">✨</div>
+<div class="heart" style="left:70%;animation-delay:1s">💖</div>
+<div class="heart" style="left:88%;animation-delay:3s">✨</div>
+
+<div class="card">
+  <div class="emoji">🎂</div>
+  <h1>Happy Birthday! 🥳</h1>
+  <p>Today is your day… so I made you a tiny surprise. ❤️</p>
+
+  <button onclick="openSurprise()">Open Your Surprise 🎁</button>
+  <button onclick="noThanks()">Not Yet 🙈</button>
+
+  <div id="surprise">
+    <div class="message">
+      <b>To someone special 💕</b><br><br>
+      May your birthday be full of smiles, good vibes,
+      beautiful memories and everything your heart wishes for.
+      You deserve a really, really good year ahead. ✨<br><br>
+      <b>Happy Birthday once again! 🎉❤️</b>
+    </div>
+    <p class="small">P.S. You were supposed to smile after opening this. 😌</p>
+  </div>
+</div>
+
+<script>
+function openSurprise(){
+  document.getElementById('surprise').style.display='block';
+  for(let i=0;i<100;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDelay=Math.random()*1.5+'s';
+    c.style.transform='rotate('+Math.random()*360+'deg)';
+    c.style.background=['#ffd166','#ef476f','#06d6a0','#fff','#c77dff'][Math.floor(Math.random()*5)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4500);
+  }
+}
+function noThanks(){
+  alert("Arey 😭 surprise toh khol lo… birthday hai! 🎁");
+}
+</script>
+</body>
+</html>
